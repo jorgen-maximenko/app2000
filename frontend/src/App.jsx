@@ -1,17 +1,22 @@
 // Laget av Naga
-import { pasient } from './data/testdata.js'
-import {problemer} from './data/testdata.js'
-function APP(){
-  console.log(pasient)
-  console.log(problemer)
-  
-  return(
-    <div className="container mt-4">
-      <h1>Problemorientert pasientjournal</h1>
-      <p>Skoleprosjekt ved USN, ikke en ekte journalløsning</p>
-      
-      </div>
-  )
+import {Routes, Route, Link} from 'react-router-dom'
+import Startside from './pages/Startside.jsx'
+import Problemoversikt from './pages/Problemer.jsx'
+
+function App (){
+  return (
+    <div className='container'>
+<nav className="navbar navbar-expand bg-light px-3">
+  <Link className="nav-link" to='/'>Hjem siden</Link>  
+  <Link className="nav-link" to='/Problemoversikt'>Problemoversikt</Link>
+  </nav>
+
+  <Routes>
+    <Route path='/' element={<Startside/>}></Route>
+    <Route path='/Problemoversikt' element={<Problemoversikt/>}></Route>
+  </Routes>
+  </div>
+)
 }
 
-export default APP
+export default App
