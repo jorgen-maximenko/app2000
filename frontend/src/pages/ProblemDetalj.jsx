@@ -2,7 +2,7 @@ import { useParams } from "react-router-dom"
 import {problemer,notater,medisiner,dokumenter,pasient} from "../data/testdata.js"
 
 
-function Problemdetalje(){
+function Problemdetalje({ rolle }){
     const {id} = useParams()
     const problemMatch = problemer.find((problem) => problem.id === Number(id))
     const pasientNotater = notater.filter((notat)=> notat.problemId === problemMatch.id)
@@ -19,6 +19,8 @@ function Problemdetalje(){
         {problemMatch.status}
       </span>
     </p>
+    {rolle === 'lege' && <button className="btn btn-primary btn-sm mb-3">Skriv nytt notat</button>}
+    {rolle === 'pasient' && <p className="text-muted">Dette er din egen journal. Kontakt legen din hvis noe er feil.</p>}
 
     <h3 className="mt-4">Notater</h3>
     <table className="table">

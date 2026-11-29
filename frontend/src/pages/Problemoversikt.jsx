@@ -1,13 +1,13 @@
 import {pasient, problemer} from '../data/testdata.js'
 import {Link} from 'react-router-dom'
-function Problemoversikt(){
+function Problemoversikt({ rolle }){
     const pasientensProblemer = problemer.filter((problem) => problem.pasientId===pasient.id)
     return(
         <div className='container'>
-            <h1>Problemoversikt</h1>
+            <h1>{rolle === 'lege' ? 'Problemoversikt' : 'Mine helseproblemer'}</h1>
             <h2> {pasient.navn}</h2>
             
-            
+        {rolle === 'lege' && <button className="btn btn-primary mb-3">Registrer nytt problem</button>}
          <table className="table"> 
             <thead>
             <tr>
