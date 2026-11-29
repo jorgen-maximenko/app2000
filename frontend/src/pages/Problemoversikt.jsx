@@ -1,5 +1,5 @@
 import {pasient, problemer} from '../data/testdata.js'
-
+import {Link} from 'react-router-dom'
 function Problemoversikt(){
     const pasientensProblemer = problemer.filter((problem) => problem.pasientId===pasient.id)
     return(
@@ -21,7 +21,10 @@ function Problemoversikt(){
             <tbody>
             {pasientensProblemer.map((problem)=> 
             <tr key={problem.id}>
-                 <td>{problem.tittel}</td>
+                 <td>
+                    <Link to ={`/problem/${problem.id}`}>{problem.tittel} </Link>
+                    
+                </td>
                  <td>{problem.icd10}</td>
                 
                  <td>
@@ -46,5 +49,8 @@ function Problemoversikt(){
     )
 
 }
+
+
+
 
 export default Problemoversikt

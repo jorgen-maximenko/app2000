@@ -1,7 +1,8 @@
 // Laget av Naga
 import {Routes, Route, Link} from 'react-router-dom'
 import Startside from './pages/Startside.jsx'
-import Problemoversikt from './pages/Problemer.jsx'
+import Problemoversikt from './pages/Problemoversikt.jsx'
+import Problemdetalje from './pages/ProblemDetalj.jsx'
 
 function App (){
   return (
@@ -15,6 +16,7 @@ function App (){
   <Routes>
     <Route path='/' element={<Startside/>}></Route>
     <Route path='/Problemoversikt' element={<Problemoversikt/>}></Route>
+    <Route path='problem/:id' element={<Problemdetalje/>}> </Route>
   </Routes>
   </div>
 )
