@@ -1,10 +1,50 @@
-function overskrift(){
+import {pasient, problemer} from '../data/testdata.js'
+
+function Problemoversikt(){
+    const pasientensProblemer = problemer.filter((problem) => problem.pasientId===pasient.id)
     return(
         <div className='container'>
-            <h1> Problemoversikt </h1>
+            <h1>Problemoversikt</h1>
+            <h2> {pasient.navn}</h2>
             
+            
+         <table className="table"> 
+            <thead>
+            <tr>
+             <th>Problem</th>
+             <th> ICD-10</th>
+             <th> Status </th>
+             <th> Startdato</th>
+             <th> Sluttdato</th>
+            </tr>
+            </thead>
+            <tbody>
+            {pasientensProblemer.map((problem)=> 
+            <tr key={problem.id}>
+                 <td>{problem.tittel}</td>
+                 <td>{problem.icd10}</td>
+                
+                 <td>
+                    <span className={problem.status==='aktiv'? 'badge text-bg-success': 'badge text-bg-secondary'}>
+                        {problem.status}
+                        
+                    </span>
+                </td>
+
+                 <td>{problem.startdato}</td>
+                 <td>{problem.sluttdato}</td>
+            
+            </tr>
+      
+        )}
+        </tbody>
+        </table>
+      
+        
+
          </div>
     )
+
 }
 
-export default overskrift
+export default Problemoversikt

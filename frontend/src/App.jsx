@@ -7,8 +7,9 @@ function App (){
   return (
     <div className='container'>
 <nav className="navbar navbar-expand bg-light px-3">
-  <Link className="nav-link" to='/'>Hjem siden</Link>  
-  <Link className="nav-link" to='/Problemoversikt'>Problemoversikt</Link>
+  <Link className="nav-link  me-3"  to='/'>Hjem siden</Link>  
+  
+  <Link className="nav-link me-3 " to='/Problemoversikt'>Problemoversikt</Link>
   </nav>
 
   <Routes>
