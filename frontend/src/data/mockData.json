@@ -1,0 +1,47 @@
+{
+  "appointments": [
+    { "id": "appointment-1", "date": "2026-11-30", "time": "08:30", "patientId": "p-1001" },
+    { "id": "appointment-2", "date": "2026-11-30", "time": "10:15", "patientId": "p-1002" },
+    { "id": "appointment-3", "date": "2026-12-01", "time": "09:00", "patientId": "p-1003" }
+  ],
+  "patients": [
+    {
+      "id": "p-1001",
+      "name": "Kari Nordmann",
+      "birthDate": "1948-04-12",
+      "phone": "912 34 567",
+      "email": "kari@example.no",
+      "allergies": ["Penicillin"],
+      "problems": [
+        { "id": "d-1", "name": "Diabetes type 2", "status": "Aktiv", "since": "2021-03-15", "medications": ["Metformin 500 mg"] },
+        { "id": "d-2", "name": "Høyt blodtrykk", "status": "Aktiv", "since": "2022-09-01", "medications": ["Amlodipin 5 mg"] },
+        { "id": "d-3", "name": "Korsryggsmerter", "status": "Avsluttet", "since": "2023-01-10", "ended": "2023-04-02" }
+      ],
+      "unassignedMedications": []
+    },
+    {
+      "id": "p-1002",
+      "name": "Ola Nordmann",
+      "birthDate": "1952-11-03",
+      "phone": "934 56 789",
+      "email": "ola@example.no",
+      "allergies": [],
+      "problems": [
+        { "id": "d-4", "name": "Astma", "status": "Aktiv", "since": "2018-05-20", "medications": ["Salbutamol inhalator"] }
+      ],
+      "unassignedMedications": []
+    },
+    {
+      "id": "p-1003",
+      "name": "Anne Hansen",
+      "birthDate": "1945-08-29",
+      "phone": "988 11 223",
+      "email": "anne@example.no",
+      "allergies": ["Lateks"],
+      "problems": [
+        { "id": "d-5", "name": "Artrose i kne", "status": "Aktiv", "since": "2020-02-12" }
+      ],
+      "unassignedMedications": ["Paracetamol 500 mg"]
+    }
+  ]
+}
